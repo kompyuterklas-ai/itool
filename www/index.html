@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Kitap Programı</title>
+<meta name="claude:search" content="Internetsiz çalışan ders kitabı programı. PDF kitap eklenir, sayfaların üstüne çizim, cevap kutuları, ses, video ve resim yerleştirilir. Oxford iTools benzeri sınıf aracı.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="lib">
+  <header class="bar">
+    <h1 data-i18n="lib">Kitaplarım</h1>
+    <select class="langSel" aria-label="Language"><option value="tr">Türkçe</option><option value="en">English</option><option value="ru">Русский</option><option value="tk">Türkmençe</option></select>
+    <button id="addBook" class="primary" data-i18n="addPdf">PDF ekle</button>
+  </header>
+  <div id="books"></div>
+  <p id="empty" hidden data-i18n="empty"></p>
+</section>
+
+<section id="reader" hidden>
+  <header class="bar">
+    <button id="back" data-i18n="back">‹ Kitaplar</button>
+    <span id="bookName"></span>
+    <span class="grow"></span>
+    <button id="prev">◀</button>
+    <button id="pageLbl">1 / 1</button>
+    <button id="next">▶</button>
+    <button id="zout">−</button>
+    <button id="zin">+</button>
+    <button id="ansToggle" class="on" data-i18n="answers">Cevaplar</button>
+    <select class="langSel" aria-label="Language"><option value="tr">Türkçe</option><option value="en">English</option><option value="ru">Русский</option><option value="tk">Türkmençe</option></select>
+  </header>
+  <div id="tools">
+    <button data-tool="gez" class="on" data-i18n="gez">Gez</button>
+    <button data-tool="kalem" data-i18n="kalem">Kalem</button>
+    <button data-tool="vurgu" data-i18n="vurgu">Vurgu</button>
+    <button data-tool="silgi" data-i18n="silgi">Silgi</button>
+    <span class="sep"></span>
+    <button data-tool="cevap" data-i18n="cevap">Cevap</button>
+    <button data-tool="ses" data-i18n="ses">Ses</button>
+    <button data-tool="video" data-i18n="video">Video</button>
+    <button data-tool="resim" data-i18n="resim">Resim</button>
+    <span class="sep"></span>
+    <button class="sw" data-color="#e53935" style="background:#e53935"></button>
+    <button class="sw" data-color="#1e66f5" style="background:#1e66f5"></button>
+    <button class="sw" data-color="#2e9e4f" style="background:#2e9e4f"></button>
+    <button class="sw" data-color="#fbc02d" style="background:#fbc02d"></button>
+    <button class="sw" data-color="#222222" style="background:#222222"></button>
+    <button id="undo" data-i18n="undo">Geri al</button>
+  </div>
+  <div id="stage">
+    <div id="pagebox">
+      <canvas id="pdf"></canvas>
+      <canvas id="ink"></canvas>
+      <div id="items"></div>
+    </div>
+  </div>
+</section>
+
+<div id="modal" hidden><div id="modalBox"><div id="modalBody"></div><button id="modalClose" data-i18n="close">Kapat</button></div></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
